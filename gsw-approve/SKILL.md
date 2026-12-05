@@ -18,11 +18,14 @@ plans 里）；实现必须等 gsw-implement 在 `Locked` 计划上进行。
    验收检查和步骤写好"；已是 `Locked` 就告知无需重复审批。
 2. 核对方案完整性，缺一样就停下并用 gsw-plan 补：
    - `## Decision` 有选定方案与理由（含关键参数：契约/接口/阈值）；
+   - 该做详细设计的（新起项目、动模块划分或模块间的调用、引入新技术栈）有
+     `## Detailed design`：技术栈、架构图、目录结构、模块与数据结构齐，架构图、
+     模块表、目录结构互相对得上；
    - `## Acceptance checks` 是可运行的命令或可判定的判据，含一个预期 `FAIL` 用例；
    - `## Steps` 存在且覆盖交付；front matter `class`、`packages` 已填；
    - 有附件的，附件在同名 `_plan` 附件夹里且被正文引用。
-3. 向这个人复述：目标一句话、关键 Decision、影响面（`packages`）、验收检查清单，
-   然后问是否批准。只问这一次，得到明确批准才继续。
+3. 向这个人复述：目标一句话、关键 Decision、影响面（`packages`）、技术栈与架构图
+   （有详细设计时）、验收检查清单，然后问是否批准。只问这一次，得到明确批准才继续。
 4. 批准后：front matter `status` 置 `Locked`（不改其它内容；要改方案就回 gsw-plan，
    改完状态回到 `Draft` 重新审批）。更新 `doc/plans/INDEX.md`：状态 `Locked`，
    下一步 = gsw-implement。单独提交（提交只含 `doc/plans/`，信息形如

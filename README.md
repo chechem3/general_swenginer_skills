@@ -18,7 +18,7 @@ gsw-research 执行：只读代码与产品，产出写 `doc/research/`。研究
 
 | 技能 | 作用 | 状态转换 |
 |---|---|---|
-| gsw-plan | 记录想法，并（同一或后续会话）写成可实施的小设计 | — → Idea → Draft |
+| gsw-plan | 记录想法，并（同一或后续会话）写成可实施的设计；涉及结构时含详细设计（技术栈、架构图、目录结构、模块与数据结构）| — → Idea → Draft |
 | gsw-research | 只读梳理代码/链路/工具/外部知识，产出 doc/research/ 文档 | Idea → Done（type: research）|
 | gsw-approve | 评审方案完整性，人批准后锁定为 Locked | Draft → Locked |
 | gsw-implement | 按 Locked 计划测试先行写代码；class S 小项可无计划 | 状态不变 |
@@ -28,7 +28,8 @@ gsw-research 执行：只读代码与产品，产出写 `doc/research/`。研究
 ## 安装
 
 把整个目录拷到目标仓库的 `.agents/skills/`（用户级则 `~/.agents/skills/`）。
-也可以只拷需要的技能：每个 SKILL.md 自含它用到的约定，单独可用。
+也可以只拷需要的技能：每个 SKILL.md 自含它用到的约定，单独可用（拷时带上整个技能目录，
+gsw-plan 还有 `references/detailed-design.md`）。
 
 ## 计划文件（plan file）
 
@@ -54,7 +55,9 @@ front matter 字段与章节（模板见 gsw-plan）：
 | mr | gsw-ship 开完 MR/PR 后填链接 |
 
 章节顺序：`## Why`（问题与来源，保留提出者原文）→ `## Ideas and options`（记录时填）
-→ `## Decision`、`## Acceptance checks`（表：ID、检查、期望结果，含一个预期 FAIL 用例）、
+→ `## Decision` → `## Detailed design`（新起项目、动模块划分或引入新技术栈时填：技术栈、
+架构图、目录结构、模块与数据结构；示例见 `gsw-plan/references/detailed-design.md`）
+→ `## Acceptance checks`（表：ID、检查、期望结果，含一个预期 FAIL 用例）、
 `## Steps`（成稿时填）→ `## Result`（gsw-ship 时填：MR/PR、日期、验收结果）。
 研究计划（`type: research`）只填 `## Why` 与 `## Result`（gsw-research 收尾时填
 产出路径），中间章节留空。
