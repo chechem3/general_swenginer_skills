@@ -9,7 +9,7 @@
 批准后 gsw-approve 锁定即 `Locked`；gsw-ship 开完 MR/PR 标记 `Done`。
 
 **研究轨**：`type: research` 的计划走 `Idea → Done`，跳过成稿、锁定与实现，由
-gsw-research 执行：只读代码与产品，产出写 `doc/research/`。研究是方案先行的上游，
+gsw-research 执行：只读代码与产品，产出写 `doc/research/`（报告必须有来源一节）。研究是方案先行的上游，
 产出喂给 gsw-plan 的 Why/Options/Decision；要落地成功能就回 gsw-plan 开实现计划。
 
 **方案先行（硬闸门）**：`Locked` 之前不改任何代码与产品文件，只做方案与研究——
