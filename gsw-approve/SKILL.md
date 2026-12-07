@@ -12,7 +12,7 @@ plans 里）；实现必须等 gsw-implement 在 `Locked` 计划上进行。
 
 ## 步骤
 
-1. 读计划（`doc/plans/records/<file>`，本地落后先 pull）。`type: research` 的计划
+1. 读计划（`doc/plans/records/<file>`，本地落后先 pull；没有远端就跳过 pull）。`type: research` 的计划
    不需要锁定（研究不设闸门），停下："研究直接用 gsw-research 执行"。
    状态必须是 `Draft`；`Idea`（没成稿）就停下："先用 gsw-plan 把 Decision、
    验收检查和步骤写好"；已是 `Locked` 就告知无需重复审批。
@@ -29,7 +29,8 @@ plans 里）；实现必须等 gsw-implement 在 `Locked` 计划上进行。
 4. 批准后：front matter `status` 置 `Locked`（不改其它内容；要改方案就回 gsw-plan，
    改完状态回到 `Draft` 重新审批）。更新 `doc/plans/INDEX.md`：状态 `Locked`，
    下一步 = gsw-implement。单独提交（提交只含 `doc/plans/`，信息形如
-   `plan(<slug>): approve`）并推送。
+   `plan(<slug>): approve`）并推送——**仓库没有远端（`git remote -v` 为空的本地
+   仓库）就只做本地提交，不推**。
 5. 回复：计划路径、锁定提交号、下一步（用 gsw-implement 实现）。
 
 ## 不要

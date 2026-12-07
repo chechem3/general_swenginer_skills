@@ -61,7 +61,8 @@ plans 里；实现必须等 gsw-implement 在 `Locked` 计划上做。这个人�
    主题明显是研究类（梳理/调研/对比，产出是认识不是代码）就在 front matter
    置 `type: research`。
 5. **记录到此为止时**：更新 `doc/plans/INDEX.md`（slug、标题、状态、下一步），提交并推送
-   （提交只含 `doc/plans/`，信息形如 `plan(<slug>): idea`），回复文件路径和
+   （提交只含 `doc/plans/`，信息形如 `plan(<slug>): idea`）；**仓库没有远端
+   （`git remote -v` 为空的本地仓库）就只做本地提交，不推**。回复文件路径和
    下一步（实现类"继续用 gsw-plan 成稿"；研究类"用 gsw-research 执行"）。然后停。
 6. **成稿**：`type: research` 的计划到此为止，回复"用 gsw-research 执行"。
    实现类先定级——
@@ -99,7 +100,7 @@ plans 里；实现必须等 gsw-implement 在 `Locked` 计划上做。这个人�
    保留 `## Why` 里这个人的原文。front matter 填
    `class`、`packages`、`requirements`、`tracker`，`status` 置 `Draft`。
 10. 更新 `doc/plans/INDEX.md`，提交并推送（提交只含 `doc/plans/`，信息形如
-    `plan(<slug>): draft`）。
+    `plan(<slug>): draft`）；没有远端的本地仓库只做本地提交，不推。
 11. 回复：class、文件路径，做了详细设计的点明，下一步（用 gsw-approve 评审锁定）。
 
 ## 计划附件

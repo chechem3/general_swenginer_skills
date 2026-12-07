@@ -8,6 +8,10 @@
 状态流：`Idea → Draft → Locked → Done`。想法记录即 `Idea`；写好设计即 `Draft`；评审
 批准后 gsw-approve 锁定即 `Locked`；gsw-ship 开完 MR/PR 标记 `Done`。
 
+**没有远端的仓库（`git remote -v` 为空）**：跳过推送与 MR/PR，gsw-ship 改为在本地把
+功能分支合并回默认分支；计划的 `mr` 字段填「无（本地仓库，无远端，无 MR/PR）」。
+其余步骤不变。
+
 **研究轨**：`type: research` 的计划走 `Idea → Done`，跳过成稿、锁定与实现，由
 gsw-research 执行：只读代码与产品，产出写 `doc/research/`（报告必须有来源一节）。研究是方案先行的上游，
 产出喂给 gsw-plan 的 Why/Options/Decision；要落地成功能就回 gsw-plan 开实现计划。
@@ -22,7 +26,7 @@ gsw-research 执行：只读代码与产品，产出写 `doc/research/`（报告
 | gsw-research | 只读梳理代码/链路/工具/外部知识，产出 doc/research/ 文档 | Idea → Done（type: research）|
 | gsw-approve | 评审方案完整性，人批准后锁定为 Locked | Draft → Locked |
 | gsw-implement | 按 Locked 计划测试先行写代码；class S 小项可无计划 | 状态不变 |
-| gsw-ship | 跑测试、更新文档、开 MR/PR、标记 Done | Locked → Done |
+| gsw-ship | 跑测试、更新文档、开 MR/PR（没有远端就本地合并分支）、标记 Done | Locked → Done |
 | gsw-status | 只读查询状态 | 不改任何文件 |
 
 ## 安装
@@ -52,7 +56,7 @@ front matter 字段与章节（模板见 gsw-plan）：
 | packages | 受影响模块/目录 |
 | requirements | 需求 ID 列表 |
 | tracker | 外部跟踪项 ID（Jira/Feishu/Issue…；暂无则 `pending`）|
-| mr | gsw-ship 开完 MR/PR 后填链接 |
+| mr | gsw-ship 开完 MR/PR 后填链接；本地仓库（无远端）填「无（本地仓库，无远端，无 MR/PR）」 |
 
 章节顺序：`## Why`（问题与来源，保留提出者原文）→ `## Ideas and options`（记录时填）
 → `## Decision` → `## Detailed design`（新起项目、动模块划分或引入新技术栈时填：技术栈、
@@ -67,6 +71,6 @@ front matter 字段与章节（模板见 gsw-plan）：
 - 跟踪系统：`tracker` 字段按你们的 Jira/Feishu/Issue ID 约定使用。
 - 分支命名：`feature|bugfix|refactor/<tracker>-<slug>`，从默认分支切出。
 - 提交 trailers：`Plan: <slug>` 与 `Item: <tracker>`，用于追溯与发布说明。
-- MR 工具：`glab`（GitLab）/`gh`（GitHub），任选。
+- MR 工具：`glab`（GitLab）/`gh`（GitHub），任选；仓库没有远端就本地合并，不开 MR。
 - 存放方式：默认计划放仓库内 `doc/plans/` 目录、随默认分支版本化；若要和代码完全隔离，
   可改为独立分支 + worktree 挂载的方案，技能步骤不变，只换读写路径。
