@@ -1,6 +1,6 @@
 ---
 name: gsw-implement
-description: "USE WHEN a person wants an agent to implement an approved plan or a class S small item. Triggers: 'implement', 'start coding', 'do it', '实现', '开发', '开干', '动手'. This is the ONLY path to change code or artifacts: requires the plan locked (status Locked, set by gsw-approve), creates the feature branch from the default branch, and works test-first inside the plan's Decision. Never changes doc/plans/."
+description: "USE WHEN a person wants an agent to implement an approved plan or a class S small item. Triggers: 'implement', 'start coding', 'do it', '实现', '开发', '开干', '动手'. This is the ONLY path to change code or artifacts: requires the plan locked (status Locked, set by gsw-approve), creates the feature branch from the default branch, works test-first inside the plan's Decision, and writes a how-it-was-implemented report into the plan's attachment folder. Never changes the plan itself."
 ---
 
 # gsw-implement
@@ -31,10 +31,31 @@ description: "USE WHEN a person wants an agent to implement an approved plan or 
    有远端就把工作分支推上去；**没有远端的本地仓库只做本地提交**，不推。
 7. 若 Decision 必须改，或要偏离 `## Detailed design` 定下的技术栈、目录、模块划分：
    停下，让这个人用 gsw-plan 修改计划，再回来继续。
-8. 验收检查全过后说："下一步：gsw-ship"。
+8. 验收检查全过后，写一份**实现报告**（怎么做的）：
+   - 路径：计划的附件夹里 `doc/plans/records/<计划文件名去 .md>_plan/implementation.md`
+     （附件夹不存在就建）。用计划的 `language`。
+     class S 没有计划文件、没有附件夹，报告写 `output/YYYYMMDD_HHMMSS_<tracker>/implementation.md`
+     （`output/` 不进 git）。
+   - 内容：
+     - **做了什么**：一句话结论 + 功能点清单，逐条对上验收检查的 ID。
+     - **怎么实现的**：关键流程——谁调谁、数据怎么流；必要时一张 Mermaid
+       流程图或时序图。
+     - **落点**：新增与改动的文件、模块，关键位置写 `file:line`。
+     - **与计划的偏差**：实际做法和 `## Decision` / `## Detailed design` 不同的地方，
+       以及为什么。
+     - **怎么验证**：跑什么命令、预期输出是什么。
+     - **遗留**：已知限制、没做的部分、后续可以做的事。
+   - 报告要独立可读：没读过计划的人也能看懂，不写"如上所述""见上文"这类回指。
+   - 单独提交这一份报告（提交只含这个文件），信息形如 `impl(<slug>): report`，
+     trailers `Plan: <slug>`、`Item: <tracker>`。有远端就推上去。
+9. 回复：报告路径 + "下一步：gsw-ship"。
 
 ## 不要
 
 - 不做 Decision 之外的工作；不改计划未点名的契约、阈值、外部行为。
-- 功能分支不改 `doc/plans/` 下任何文件。
+- 功能分支不改计划文件本身（`doc/plans/records/<计划文件名去 .md>.md`）与
+  `doc/plans/INDEX.md`；唯一允许动的是本计划附件夹里的实现报告
+  （`doc/plans/records/<计划文件名去 .md>_plan/implementation.md`）。计划的改动
+  走 gsw-plan。
+- 报告不替代验收检查：验收检查照样逐条跑，报告只是把结果与做法记下来。
 - 有远端时不合并、不打 tag、不推默认分支（本地仓库没有远端时，合并由 gsw-ship 做）。
